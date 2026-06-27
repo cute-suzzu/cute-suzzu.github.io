@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A little question for Suzzu 💌</title>
+<style>
+  :root {
+    --pink: #ff8fb1;
+    --pink-deep: #ff5d8f;
+    --cream: #fff6f0;
+    --plum: #5b3a4e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', system-ui, sans-serif;
+    background: radial-gradient(circle at 30% 20%, #ffe3ec 0%, #ffd1dc 35%, #ffc1d9 70%, #f7a8c4 100%);
+    color: var(--plum);
+    overflow: hidden;
+    min-height: 100vh;
+  }
+
+  /* floating hearts background */
+  .heart-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .heart-bg span {
+    position: absolute;
+    bottom: -40px;
+    font-size: 22px;
+    opacity: 0.6;
+    animation: float-up linear infinite;
+  }
+  @keyframes float-up {
+    to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* page shell */
+  .page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+  }
+  .hidden { display: none !important; }
+
+  /* characters */
+  .scene { display: flex; gap: 8px; align-items: flex-end; justify-content: center; margin-bottom: 8px; }
+  .char { width: 150px; height: 150px; animation: bob 3s ease-in-out infinite; }
+  .char.dudu { animation-delay: .6s; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+  h1 {
+    font-size: clamp(28px, 6vw, 52px);
+    margin: 12px 0 6px;
+    color: var(--pink-deep);
+    text-shadow: 0 2px 0 #fff;
+    line-height: 1.15;
+  }
+  .sub { font-size: clamp(15px, 3vw, 20px); margin-bottom: 28px; opacity: .85; }
+
+  .btns { display: flex; gap: 22px; align-items: center; justify-content: center; }
+  button {
+    font: inherit;
+    font-weight: 700;
+    font-size: clamp(16px, 3vw, 22px);
+    padding: 14px 38px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .yes {
+    background: linear-gradient(135deg, var(--pink-deep), #ff7aa2);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(255,93,143,.45);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  .yes:hover { transform: scale(1.08); }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 8px 20px rgba(255,93,143,.45); }
+    50% { box-shadow: 0 8px 34px rgba(255,93,143,.75); }
+  }
+  .no {
+    background: #fff;
+    color: var(--pink-deep);
+    box-shadow: 0 6px 14px rgba(0,0,0,.12);
+    position: relative;
+  }
+  /* once it starts running it's fixed-positioned via JS */
+  .no.runaway { position: fixed; z-index: 5; }
+
+  /* ===== reveal page ===== */
+  #reveal .card {
+    background: rgba(255,255,255,.78);
+    backdrop-filter: blur(6px);
+    border-radius: 28px;
+    padding: 40px 32px;
+    max-width: 620px;
+    box-shadow: 0 20px 60px rgba(255,93,143,.35);
+    animation: pop .6s cubic-bezier(.2,1.3,.4,1) both;
+  }
+  @keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  #reveal h1 { margin-bottom: 18px; }
+  #reveal p { font-size: clamp(16px, 3vw, 20px); line-height: 1.7; margin: 0 auto 14px; max-width: 48ch; }
+  .signature { margin-top: 22px; font-style: italic; font-size: 18px; color: var(--plum); }
+  .deets {
+    margin-top: 26px; display: inline-flex; flex-wrap: wrap; gap: 10px 26px;
+    justify-content: center; font-size: 15px; color: var(--plum);
+  }
+  .deets span { background: #ffe3ec; padding: 8px 16px; border-radius: 999px; }
+  .photo-frame {
+    width: 160px; height: 160px; margin: 0 auto 18px;
+    border-radius: 50%; overflow: hidden;
+    border: 5px solid #fff;
+    box-shadow: 0 10px 30px rgba(255,93,143,.45);
+    animation: bob 3.4s ease-in-out infinite;
+  }
+  .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
+</style>
+</head>
+<body>
+  <div class="heart-bg" id="heartBg"></div>
+
+  <!-- ===== ASK PAGE ===== -->
+  <main class="page" id="ask">
+    <div class="scene">
+      <!-- Bubu -->
+      <svg class="char bubu" viewBox="0 0 100 100" aria-label="Bubu">
+        <ellipse cx="50" cy="92" rx="26" ry="5" fill="rgba(0,0,0,.08)"/>
+        <path d="M22 58 Q20 30 50 30 Q80 30 78 58 Q78 86 50 86 Q22 86 22 58Z" fill="#f6d7c4"/>
+        <ellipse cx="29" cy="40" rx="9" ry="11" fill="#f6d7c4"/>
+        <ellipse cx="71" cy="40" rx="9" ry="11" fill="#f6d7c4"/>
+        <circle cx="40" cy="58" r="3.4" fill="#3a2a2a"/>
+        <circle cx="60" cy="58" r="3.4" fill="#3a2a2a"/>
+        <circle cx="41.2" cy="56.8" r="1.1" fill="#fff"/>
+        <circle cx="61.2" cy="56.8" r="1.1" fill="#fff"/>
+        <ellipse cx="33" cy="65" rx="4" ry="2.5" fill="#ffadc4" opacity=".7"/>
+        <ellipse cx="67" cy="65" rx="4" ry="2.5" fill="#ffadc4" opacity=".7"/>
+        <path d="M44 66 Q50 71 56 66" stroke="#3a2a2a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <!-- Dudu -->
+      <svg class="char dudu" viewBox="0 0 100 100" aria-label="Dudu">
+        <ellipse cx="50" cy="92" rx="26" ry="5" fill="rgba(0,0,0,.08)"/>
+        <path d="M24 60 Q22 32 50 32 Q78 32 76 60 Q76 86 50 86 Q24 86 24 60Z" fill="#9fd9c7"/>
+        <ellipse cx="31" cy="44" rx="8" ry="10" fill="#9fd9c7"/>
+        <ellipse cx="69" cy="44" rx="8" ry="10" fill="#9fd9c7"/>
+        <circle cx="41" cy="60" r="3.4" fill="#2a3a35"/>
+        <circle cx="59" cy="60" r="3.4" fill="#2a3a35"/>
+        <circle cx="42.2" cy="58.8" r="1.1" fill="#fff"/>
+        <circle cx="60.2" cy="58.8" r="1.1" fill="#fff"/>
+        <ellipse cx="35" cy="67" rx="4" ry="2.5" fill="#ffadc4" opacity=".7"/>
+        <ellipse cx="65" cy="67" rx="4" ry="2.5" fill="#ffadc4" opacity=".7"/>
+        <path d="M45 67 Q50 71 55 67" stroke="#2a3a35" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M62 30 l6 -8 l3 9 Z" fill="#ff5d8f"/>
+      </svg>
+    </div>
+
+    <h1>Suzzu… will you go on a<br/>dinner date with me? 🍝</h1>
+    <p class="sub">Bubu &amp; Dudu agree you're the cutest - they really want you to say yes…</p>
+
+    <div class="btns">
+      <button class="yes" id="yesBtn">Yes 💖</button>
+      <button class="no" id="noBtn">No</button>
+    </div>
+  </main>
+
+  <!-- ===== REVEAL PAGE ===== -->
+  <main class="page hidden" id="reveal">
+    <div class="card">
+      <div class="scene">
+        <svg class="char bubu" viewBox="0 0 100 100" style="width:110px;height:110px">
+          <path d="M22 58 Q20 30 50 30 Q80 30 78 58 Q78 86 50 86 Q22 86 22 58Z" fill="#f6d7c4"/>
+          <ellipse cx="29" cy="40" rx="9" ry="11" fill="#f6d7c4"/>
+          <ellipse cx="71" cy="40" rx="9" ry="11" fill="#f6d7c4"/>
+          <path d="M36 56 Q40 52 44 56" stroke="#3a2a2a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M56 56 Q60 52 64 56" stroke="#3a2a2a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="33" cy="64" rx="4" ry="2.5" fill="#ffadc4"/>
+          <ellipse cx="67" cy="64" rx="4" ry="2.5" fill="#ffadc4"/>
+          <path d="M42 64 Q50 73 58 64" stroke="#3a2a2a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        </svg>
+        <svg class="char dudu" viewBox="0 0 100 100" style="width:110px;height:110px">
+          <path d="M24 60 Q22 32 50 32 Q78 32 76 60 Q76 86 50 86 Q24 86 24 60Z" fill="#9fd9c7"/>
+          <ellipse cx="31" cy="44" rx="8" ry="10" fill="#9fd9c7"/>
+          <ellipse cx="69" cy="44" rx="8" ry="10" fill="#9fd9c7"/>
+          <path d="M37 58 Q41 54 45 58" stroke="#2a3a35" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M55 58 Q59 54 63 58" stroke="#2a3a35" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="35" cy="66" rx="4" ry="2.5" fill="#ffadc4"/>
+          <ellipse cx="65" cy="66" rx="4" ry="2.5" fill="#ffadc4"/>
+          <path d="M43 66 Q50 74 57 66" stroke="#2a3a35" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M62 30 l6 -8 l3 9 Z" fill="#ff5d8f"/>
+        </svg>
+      </div>
+      <div class="photo-frame">
+        <img src="suzzu.png" alt="My cutie Suzzu" />
+      </div>
+      <h1>I knew you'd say yes, Suzzu 🥹💕</h1>
+      <p>Look at you - the cutest, softest, most heart-melting human alive. Bubu and Dudu took one look and agreed: you're the prettiest thing on the whole internet, and I'm the luckiest one who gets to ask you out.</p>
+      <p>You just said yes, and somewhere my heart did a little happy flip. So here's the plan, my super cute Suzzu: wear that smile (it's my favorite outfit on you), and I'll take care of everything else. Soft lights, good food, and me sitting across from you completely, hopelessly distracted - because nothing on that table is half as cute as you.</p>
+      <p>Thank you for being you. I cannot wait to spend the evening making you laugh. 🌙🍷</p>
+      <div class="deets">
+        <span>📅 You pick the day</span>
+        <span>🕗 Evening, just us</span>
+        <span>👗 Come as cute as always</span>
+        <span>💝 Surprise dessert</span>
+      </div>
+      <div class="signature">- forever yours, completely 💌</div>
+    </div>
+  </main>
+
+<script>
+  // floating hearts
+  (function () {
+    const bg = document.getElementById('heartBg');
+    const emojis = ['💖','💕','💗','🩷','💞','🌸'];
+    for (let i = 0; i < 22; i++) {
+      const s = document.createElement('span');
+      s.textContent = emojis[i % emojis.length];
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.fontSize = (14 + Math.random() * 22) + 'px';
+      s.style.animationDuration = (7 + Math.random() * 9) + 's';
+      s.style.animationDelay = (Math.random() * 9) + 's';
+      bg.appendChild(s);
+    }
+  })();
+
+  // YES -> reveal
+  document.getElementById('yesBtn').addEventListener('click', function () {
+    document.getElementById('ask').classList.add('hidden');
+    document.getElementById('reveal').classList.remove('hidden');
+    burst();
+  });
+
+  // NO -> runs away forever
+  const noBtn = document.getElementById('noBtn');
+  const taunts = ['No','Are you sure?','Really?','Think again 🥺','Pwease?','Bubu is sad 😢','Last chance…','You can\'t catch me!','Dudu believes in us 💞','Just say yes 💕'];
+  let tauntIdx = 0;
+
+  function dodge() {
+    if (!noBtn.classList.contains('runaway')) {
+      noBtn.classList.add('runaway');
+    }
+    const pad = 12;
+    const w = noBtn.offsetWidth, h = noBtn.offsetHeight;
+    const maxX = window.innerWidth - w - pad;
+    const maxY = window.innerHeight - h - pad;
+    const x = pad + Math.random() * Math.max(0, maxX - pad);
+    const y = pad + Math.random() * Math.max(0, maxY - pad);
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+    tauntIdx = (tauntIdx + 1) % taunts.length;
+    noBtn.textContent = taunts[tauntIdx];
+    // shrink it slowly for fun, floor so it stays visible
+    const cur = parseFloat(noBtn.dataset.scale || '1');
+    const next = Math.max(0.55, cur - 0.03);
+    noBtn.dataset.scale = next;
+    noBtn.style.transform = 'scale(' + next + ')';
+  }
+
+  // dodge on hover, focus, and touch - covers mouse + mobile
+  ['mouseover','pointerdown','touchstart','focus'].forEach(function (ev) {
+    noBtn.addEventListener(ev, function (e) { e.preventDefault(); dodge(); }, { passive: false });
+  });
+  // if a click ever lands (fast tap), still dodge instead of doing anything
+  noBtn.addEventListener('click', function (e) { e.preventDefault(); dodge(); });
+
+  // confetti-ish heart burst on yes
+  function burst() {
+    const bg = document.getElementById('heartBg');
+    for (let i = 0; i < 40; i++) {
+      const s = document.createElement('span');
+      s.textContent = '💖';
+      s.style.left = (40 + Math.random() * 20) + 'vw';
+      s.style.bottom = '40vh';
+      s.style.fontSize = (16 + Math.random() * 26) + 'px';
+      s.style.animationDuration = (3 + Math.random() * 4) + 's';
+      s.style.animationDelay = (Math.random() * 0.6) + 's';
+      bg.appendChild(s);
+    }
+  }
+</script>
+</body>
+</html>
